@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: immersive-translate-backend
+
+translation:
+  provider: gemini
+  fallback-to-libre-translate: true
+
+libretranslate:
+  base-url: http://localhost:5000
+  timeout: 5s
+
+gemini:
+  base-url: https://generativelanguage.googleapis.com
+  model: gemini-2.5-flash
+  api-key: ${GEMINI_API_KEY:}
+  timeout: 15s
+
+ocr:
+  tesseract-enabled: true
+  tesseract-command: tesseract
+  tesseract-languages: vie+eng
+  timeout: 12s
+
+speech:
+  whisper-enabled: false
+  whisper-command: whisper
+  model: small
+  language: auto
+  timeout: 3m
+
+cors:
+  allowed-origin-patterns:
+    - chrome-extension://*
+    - http://localhost:*
+    - http://127.0.0.1:*

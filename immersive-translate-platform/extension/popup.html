@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Immersive Translate</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="popup__header">
+      <div>
+        <h1>Immersive Translate</h1>
+        <p id="healthStatus" class="status status--checking">Checking backend...</p>
+      </div>
+      <label class="switch" title="Enable extension">
+        <input id="enabledInput" type="checkbox">
+        <span></span>
+      </label>
+    </header>
+
+    <section class="field">
+      <label for="sourceSelect">Source language</label>
+      <select id="sourceSelect">
+        <option value="auto">Auto detect</option>
+      </select>
+    </section>
+
+    <section class="field">
+      <label for="targetSelect">Target language</label>
+      <select id="targetSelect">
+        <option value="vi">Vietnamese</option>
+      </select>
+    </section>
+
+    <section class="field">
+      <label for="backendUrlInput">Backend API URL</label>
+      <input id="backendUrlInput" type="url" spellcheck="false" placeholder="http://localhost:8080">
+    </section>
+
+    <section class="manual-translate" aria-labelledby="manualTranslateTitle">
+      <h2 id="manualTranslateTitle">Text translator</h2>
+      <section class="field">
+        <label for="manualTextInput">Text</label>
+        <textarea id="manualTextInput" rows="4" spellcheck="false" placeholder="Enter text to translate"></textarea>
+      </section>
+      <button id="manualTranslateButton" type="button">Translate text</button>
+      <output id="manualTranslationOutput" class="manual-translate__output" aria-live="polite"></output>
+    </section>
+
+    <section class="subtitle-panel">
+      <div class="subtitle-panel__header">
+        <div>
+          <h2>Movie subtitles</h2>
+          <p>Bilingual overlay on video players</p>
+        </div>
+        <label class="switch" title="Enable bilingual movie subtitles">
+          <input id="subtitleEnabledInput" type="checkbox">
+          <span></span>
+        </label>
+      </div>
+
+      <section class="field">
+        <label for="subtitleModeSelect">Subtitle mode</label>
+        <select id="subtitleModeSelect">
+          <option value="bilingual">Original + Translation</option>
+          <option value="translation">Translation only</option>
+          <option value="original">Original only</option>
+        </select>
+      </section>
+
+      <section class="field field-row">
+        <div>
+          <label for="subtitlePositionSelect">Position</label>
+          <select id="subtitlePositionSelect">
+            <option value="bottom">Bottom</option>
+            <option value="top">Top</option>
+          </select>
+        </div>
+        <div>
+          <label for="subtitleFontSizeInput">Font size</label>
+          <input id="subtitleFontSizeInput" type="number" min="14" max="34" step="1">
+        </div>
+      </section>
+
+      <section class="field field-row">
+        <div>
+          <label for="subtitleDelayInput">Delay (ms)</label>
+          <input id="subtitleDelayInput" type="number" min="-10000" max="10000" step="100">
+        </div>
+        <label class="checkbox-row" for="subtitleOcrEnabledInput">
+          <input id="subtitleOcrEnabledInput" type="checkbox">
+          <span>OCR fallback</span>
+        </label>
+      </section>
+    </section>
+
+    <section class="field">
+      <label for="glossaryInput">Glossary</label>
+      <p class="field-help">Required term mappings, one per line.</p>
+      <textarea id="glossaryInput" rows="4" spellcheck="false" placeholder="Iron Man = Người Sắt&#10;Stark Industries = Tập đoàn Stark"></textarea>
+    </section>
+
+    <section class="actions">
+      <button id="translatePageButton" type="button">Translate current page</button>
+      <button id="preTranslateSubtitlesButton" class="button-secondary" type="button">Pre-translate subtitles</button>
+      <button id="exportSubtitlesButton" class="button-secondary" type="button">Export subtitles</button>
+      <button id="clearButton" class="button-secondary" type="button">Clear translations</button>
+    </section>
+
+    <section class="debug-panel" aria-labelledby="debugTitle">
+      <div class="debug-panel__header">
+        <h2 id="debugTitle">Subtitle debug</h2>
+        <button id="refreshDebugButton" class="button-compact" type="button">Refresh</button>
+      </div>
+      <dl id="debugList" class="debug-list">
+        <div>
+          <dt>Status</dt>
+          <dd>Not checked</dd>
+        </div>
+      </dl>
+    </section>
+
+    <p id="message" class="message" role="status"></p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
